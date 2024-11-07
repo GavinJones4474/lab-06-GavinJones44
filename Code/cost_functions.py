@@ -9,6 +9,8 @@ class GaussianCostFunction:
         The constructor takes the feature matrix and true y values
         for the training data.
         """
+        self.features = features
+        self.y_true = y_true
         
     
     def predict(self, features, params):
@@ -20,6 +22,8 @@ class GaussianCostFunction:
         x values.  The params is a length-2 array of the
         mean (mu) and std deviation (sigma).
         """
+        mu, sigma = params
+        return (1 / (sigma * np.sqrt(2 * np.pi))) * np.exp(-((features - mu) ** 2) / (2 * sigma ** 2))
         
         
     def _mse(self, y_true, pred_y):
@@ -27,6 +31,7 @@ class GaussianCostFunction:
         Calculates the mean-squared error between the predicted and
         true y values.
         """
+        return np.mean((y_true - pred_y) ** 2)
         
         
     def cost(self, params):
@@ -39,6 +44,8 @@ class GaussianCostFunction:
         2. Calculate the error between the true and predicted y values
         3. Return the error
         """
+        pred_y = self.predict(self.features, params)
+        return self._mse(self.y_true, pred_y)
         
 class LinearCostFunction:
     """
@@ -50,6 +57,8 @@ class LinearCostFunction:
         for the training data.
         
         """
+        self.features = features
+        self.y_true = y_true
         
     
     def predict(self, features, params):
@@ -60,12 +69,14 @@ class LinearCostFunction:
         We expect that the features are a NxM matrix.
         The params are a 1D array of length M.
         """
+        return np.dot(features, params)
         
     def _mse(self, y_true, pred_y):
         """
         Calculates the mean-squared error between the predicted and
         true y values.
         """
+        return np.mean((y_true - pred_y) ** 2)
         
         
     def cost(self, params):
@@ -78,3 +89,5 @@ class LinearCostFunction:
         2. Calculate the error between the true and predicted y values
         3. Return the error
         """
+        pred_y = self.predict(self.features, params)
+        return self._mse(self.y_true, pred_y)
